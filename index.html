@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZikkyMore | Quality Bags For Everyone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="topbar">
+    <div class="logo" onclick="goHome()">Zikky<span>More</span></div>
+    <div>
+      <button class="helpBtn" onclick="openHelp()">❓ Help</button>
+      <button class="cartBtn" onclick="openCart()">🛒 Cart (<span id="cartCount">0</span>)</button>
+    </div>
+  </div>
+  <div class="searchbar">
+    <input id="searchInput" placeholder="Search men, women, laptop, school, tote, mini..." oninput="showBags()">
+    <select id="sortSelect" onchange="showBags()">
+      <option value="">Sort</option><option value="low">Low Price</option><option value="high">High Price</option>
+    </select>
+  </div>
+  <div class="categories">
+    <button class="cat active" id="homeBtn" onclick="setCat('all',this)">🏠 Home</button>
+    <button class="cat" onclick="setCat('men',this)">👨 Men</button>
+    <button class="cat" onclick="setCat('women',this)">👩 Women</button>
+    <button class="cat" onclick="setCat('boys',this)">👦 Boys</button>
+    <button class="cat" onclick="setCat('girls',this)">👧 Girls</button>
+    <button class="cat" onclick="setCat('laptop',this)">💻 Laptop Bags</button>
+    <button class="cat" onclick="setCat('school',this)">🎒 School Bags</button>
+    <button class="cat" onclick="setCat('handbag',this)">👜 Handbags</button>
+    <button class="cat" onclick="setCat('tote',this)">🛍️ Tote Bags</button>
+    <button class="cat" onclick="setCat('mini',this)">👛 Mini Bags</button>
+    <button class="cat" onclick="setCat('office',this)">💼 Office Bags</button>
+    <button class="cat" onclick="setCat('designer',this)">✨ Designer</button>
+    <button class="cat" onclick="openHelp()">❓ Help / About Us</button>
+  </div>
+</header>
+
+<div class="hero" id="heroSection">
+  <div>
+    <h1>Quality Bags For <span>Everyone</span></h1>
+    <p>Men, women, boys and girls bags. Handbags, backpacks, laptop bags, school bags, tote bags and designer bags at affordable prices.</p>
+    <button class="btn" onclick="document.getElementById('shop').scrollIntoView()">Shop Now</button>
+  </div>
+  <video id="heroVideo" class="heroVideo" autoplay muted loop playsinline preload="auto"></video>
+</div>
+
+<div class="features" id="featuresSection">
+  <div class="feature">🚚<h3>Fast Delivery</h3><p>Delivery within Nigeria</p></div>
+  <div class="feature">💳<h3>Easy Payment</h3><p>Transfer before delivery</p></div>
+  <div class="feature">🎒<h3>Quality Bags</h3><p>Bags for everybody</p></div>
+  <div class="feature">🛒<h3>Easy Cart</h3><p>Add bags and send order</p></div>
+</div>
+
+<main id="shop"></main>
+
+<div id="helpPage">
+  <div class="helpBox">
+    <h1>❓ Help & About ZikkyMore</h1>
+    <p>Welcome to <b>ZikkyMore</b>, your online bag shop for men, women, boys and girls.</p>
+    <p>We sell handbags, backpacks, laptop bags, school bags, tote bags, mini bags, office bags and designer bags.</p>
+    <h2>How To Order</h2>
+    <ol>
+      <li>Search or tap Men, Women, Boys, Girls, Laptop or School.</li>
+      <li>Tap View Bag, choose colour and quantity.</li>
+      <li>Tap Add to Cart.</li><li>Tap Cart for top.</li>
+      <li>Tap Send Message to WhatsApp.</li>
+      <li>Fill name, phone, state, area and address.</li><li>Tap Send.</li>
+    </ol>
+    <div class="helpCard"><h2>🚚 Delivery</h2><p>We deliver within Nigeria. Delivery fee depend on state and area.</p></div>
+    <div class="helpCard"><h2>💳 Payment</h2><p>After WhatsApp order, we go confirm availability and send payment details.</p></div>
+    <button class="send" onclick="chatHelp()">Chat Us on WhatsApp</button>
+    <button class="view" style="margin-top:10px" onclick="goHome()">← Back to Home</button>
+  </div>
+</div>
+
+<footer><h3>ZikkyMore</h3><p>Quality Bags For Everyone • Affordable Prices • Fast Delivery</p><p>© 2026 ZikkyMore</p></footer>
+
+<div id="supportModal">
+  <video id="supportVideo" autoplay muted playsinline preload="auto"></video>
+  <button id="closeSupportBtn" onclick="closeSupport()">×</button>
+  <div class="adBottom">
+    <div class="supportLogo">Zikky<span>More</span></div>
+    <p>Support ZikkyMore</p>
+    <button class="supportBtn" onclick="supportNow()">Yes, Support ZikkyMore</button>
+  </div>
+</div>
+
+<div class="modal" id="viewModal"><div class="box">
+  <span class="close" onclick="closeModal('viewModal')">×</span>
+  <img class="main" id="mImg"><h2 id="mName"></h2><p class="price" id="mPrice"></p><p id="mDesc"></p>
+  <select id="colorSelect"><option>As shown in picture</option><option>Black</option><option>Blue</option><option>Brown</option><option>White</option></select>
+  <input id="qtyInput" type="number" value="1" min="1">
+  <button class="add" onclick="addFromView()">Add to Cart</button>
+</div></div>
+
+<div class="modal" id="cartModal"><div class="box">
+  <span class="close" onclick="closeModal('cartModal')">×</span><h2>Your Cart</h2>
+  <div id="cartItems"></div><p class="total">Total: <span id="cartTotal">₦0</span></p>
+  <button class="send" onclick="openCheckout()">Send Message to WhatsApp</button>
+</div></div>
+
+<div class="modal" id="checkoutModal"><div class="box">
+  <span class="close" onclick="closeModal('checkoutModal')">×</span><h2>Delivery Details</h2>
+  <input id="custName" placeholder="Full name"><input id="custPhone" placeholder="Phone number">
+  <input id="custState" placeholder="State, e.g. Lagos"><input id="custArea" placeholder="Area, e.g. Ikeja">
+  <textarea id="custAddress" placeholder="Full delivery address"></textarea>
+  <textarea id="custNote" placeholder="Any note? Optional"></textarea>
+  <p class="total">Total: <span id="checkoutTotal">₦0</span></p>
+  <button class="send" onclick="sendToWhatsApp()">Send</button>
+  <button class="view" style="margin-top:10px" onclick="backToCart()">← Back to Cart</button>
+</div></div>
+
+<script src="script.js"></script>
+</body>
+</html>
