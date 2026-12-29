@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ZikkymoreBag Nigeria</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<div class="strip">Sell on ZikkymoreBag <b>ZikkymoreBag</b> Pay on Delivery</div>
+<header><div class="head">
+<div class="logo">ZIKKYMORE<span>BAG</span>★</div>
+<div class="search"><div class="searchbox">🔍<input id="q" placeholder="Search bags..." onkeyup="show()"></div><button onclick="show()">SEARCH</button></div>
+<div class="nav"><button onclick="openHelp()">❓ Help</button><button onclick="openCart()">🛒 Cart<span id="count">0</span></button></div>
+</div>
+<nav class="navbar"><div class="navbarin" id="navbar">
+<button class="active" onclick="filterCat('All',this)">🏠 Home</button>
+<button onclick="filterCat('Men',this)">👨 Men Bag</button>
+<button onclick="filterCat('Women',this)">👩 Women Bag</button>
+<button onclick="filterCat('Boys',this)">👦 Boys Bag</button>
+<button onclick="filterCat('Girls',this)">👧 Girls Bag</button>
+<button onclick="filterCat('Laptop',this)">💻 Laptop Bag</button>
+<button onclick="filterCat('School',this)">🎒 School Bag</button>
+<button onclick="filterCat('Travel',this)">🧳 Travel Bag</button>
+</div></nav></header>
+<div class="wrap">
+<section id="helpSection">
+<h1><span>?</span> Help & About ZikkyMore</h1>
+<p>Welcome to <b>ZikkyMore</b>, your online bag shop for men, women, boys and girls.</p>
+<p>We sell handbags, backpacks, laptop bags, school bags, tote bags, mini bags, office bags and designer bags.</p>
+<h2>How To Order</h2><ol>
+<li>Tap Home, Men Bag, Women Bag, Laptop Bag or School Bag.</li>
+<li>Tap View Cart, choose quantity.</li>
+<li>Tap Confirm Order, then Cart for top.</li>
+<li>Fill Delivery Details, tap Send to WhatsApp.</li></ol>
+<h2>Delivery & Payment</h2>
+<p>🚚 Delivery anywhere in Nigeria.</p><p>💵 Pay on delivery available.</p><p>✅ Quality checked bags.</p>
+<button class="addcart bigbtn" onclick="closeHelp()">Continue Shopping</button>
+</section>
+<div id="shopWrap">
+<section class="hero">
+<aside class="side">
+<div onclick="filterCat('All')">🏠 Home</div><div onclick="filterCat('Men')">👨 Men Bag</div>
+<div onclick="filterCat('Women')">👩 Women Bag</div><div onclick="filterCat('Boys')">👦 Boys Bag</div>
+<div onclick="filterCat('Girls')">👧 Girls Bag</div><div onclick="filterCat('Laptop')">💻 Laptop Bag</div>
+<div onclick="filterCat('School')">🎒 School Bag</div><div onclick="filterCat('Travel')">🧳 Travel Bag</div>
+</aside>
+<div class="slider">
+<img class="on" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=1200">
+<img src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1200">
+<img src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=1200">
+<div class="slideText"><h1>Big Bag Sale</h1><p>Up to 45% OFF + Pay on Delivery</p>
+<button onclick="flash.scrollIntoView()">SHOP NOW</button></div></div>
+<aside class="promo">
+<div>📞 <b>Call to Order</b><br>Chat us on WhatsApp</div>
+<div>🚚 <b>Fast Delivery</b><br>Lagos same day delivery</div>
+<div>💵 <b>Pay on Delivery</b><br>Pay when you receive</div>
+</aside></section>
+<section class="services"><div>🚚 Nationwide Delivery</div><div>↩️ Easy Returns</div>
+<div>🛡️ Buyer Protection</div><div>🏪 Official Store</div></section>
+<div class="flashHead" id="flash"><h2>⚡ Flash Sales</h2>
+<span>Time Left: <b id="timer">05h : 59m : 59s</b></span><b>SEE ALL ›</b></div>
+<div class="grid" id="grid"></div>
+<div class="title">Official Bag Store - 50 Bags</div>
+<div class="grid" id="grid2"></div>
+</div></div>
+<footer id="footer"><div class="foot">
+<div><b>ZIKKYMOREBAG</b><br>About Us<br>Careers<br>Terms & Conditions</div>
+<div><b>MAKE MONEY WITH US</b><br>Sell on ZikkymoreBag<br>Become a Vendor<br>Delivery Rider</div>
+<div><b>CUSTOMER CARE</b><br>Help Centre<br>Track Your Order<br>Returns & Refunds</div>
+<div><b>CONTACT</b><br>Lagos, Nigeria<br>WhatsApp Order<br>Pay on Delivery</div>
+</div><div class="copy">© 2026 ZikkymoreBag Nigeria</div></footer>
+<div class="modal" id="bagModal"><div class="box">
+<button class="x" onclick="bagModal.style.display='none'">×</button>
+<img id="bagImg"><div class="boxin">
+<h3 id="bagName"></h3><div class="stars">★★★★★ (120 reviews)</div>
+<h2 id="bagPrice"></h2><div class="old" id="bagOld"></div>
+<p class="stock" id="bagStock"></p>
+<p class="desc">✅ Quality checked bag<br>✅ Pay on delivery<br>🚚 Delivery anywhere in Nigeria<br>↩️ Easy return</p>
+<div class="qty"><span><b>Quantity:</b></span>
+<button onclick="changeQty(-1)">−</button>
+<input id="qtyNum" type="number" value="1" min="1" oninput="typeQty()">
+<button onclick="changeQty(1)">+</button></div>
+<p class="warning" id="qtyWarning"></p>
+<h3>Total: <span id="bagTotal"></span></h3>
+<div class="btns"><button class="addcart" onclick="addFromView()">Confirm Order</button></div>
+</div></div></div>
+<div class="modal" id="cartbox"><div class="box"><div class="boxin">
+<button class="x" onclick="cartbox.style.display='none'">×</button>
+<h2>🛒 Your Cart</h2><br><div id="items"></div>
+<button class="checkout" onclick="openDelivery()">CHECKOUT</button>
+<button class="backcart" onclick="cartbox.style.display='none'">Continue Shopping</button>
+</div></div></div>
+<div class="modal" id="deliveryBox"><div class="box"><div class="boxin">
+<button class="x" onclick="deliveryBox.style.display='none'">×</button>
+<h2 class="deliveryTitle">Delivery Details</h2>
+<input class="field" id="fullName" placeholder="Full name">
+<input class="field" id="phone" type="tel" placeholder="Phone number">
+<input class="field" id="state" placeholder="State, e.g. Lagos">
+<input class="field" id="area" placeholder="Area, e.g. Ikeja">
+<textarea class="field" id="address" placeholder="Full delivery address"></textarea>
+<textarea class="field" id="note" placeholder="Any note? Optional"></textarea>
+<div class="deliveryTotal">Total: <span id="deliveryTotal"></span></div>
+<button class="checkout" onclick="sendWhatsApp()">Send</button>
+<button class="backcart" onclick="backToCart()">← Back to Cart</button>
+</div></div></div>
+<div id="popup">
+<img class="adImg on" src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?w=1200">
+<img class="adImg" src="https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=1200">
+<img class="adImg" src="https://images.unsplash.com/photo-1591561954557-26941169b49e?w=1200">
+<img class="adImg" src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=1200">
+<button class="x" id="closeBtn" onclick="closePop()">×</button>
+<div class="popShade"><div class="adText" id="adText">Luxury Ladies Handbag</div>
+<div class="adPrice" id="adPrice">₦18,500 <s>₦32,000</s></div>
+<div class="popLogo"><span>Zikky</span>More</div><p>Support ZikkyMore</p>
+<button class="supportBtn" onclick="closePop()">Yes, Support ZikkyMore</button>
+</div></div>
+<script src="script.js"></script>
+</body></html>
